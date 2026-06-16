@@ -4,19 +4,23 @@ function Home() {
   return (
     <section className="home">
       <img
-        src="https://zerodha.com/static/images/landing.svg"
-        alt="Zerodha"
+        src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png"
+        alt="ShopEasy"
       />
 
-      <h1>Invest in everything</h1>
+      <h1>Welcome to ShopEasy</h1>
 
       <h3>
-        Online platform to invest in stocks, derivatives,
-        mutual funds, ETFs, bonds, and more.
+        Discover amazing products,
+        shop with confidence,
+        and enjoy a seamless online
+        shopping experience.
       </h3>
 
       <Link to="/register">
-        <button>Sign up for free</button>
+        <button>
+          Start Shopping
+        </button>
       </Link>
     </section>
   );

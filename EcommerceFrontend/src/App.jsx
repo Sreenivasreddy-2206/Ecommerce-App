@@ -1,35 +1,57 @@
 import { useState } from 'react';
 import './App.css';
+import { Routes, Route } from 'react-router-dom';
+
 import Header from './Header';
+import Footer from './Footer';
+import Home from './Home';
+import About from './About';
 import Products from './Products';
 import Register from './Register';
 import Login from './Login';
-import Home from './Home';
-import About from './About';
-import Footer from './Footer';
-import { Routes, Route } from 'react-router-dom';
 
 function App() {
   const [search, setSearch] = useState('');
 
   return (
     <>
-      <Header search={search} setSearch={setSearch} />
+      <Header
+        search={search}
+        setSearch={setSearch}
+      />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route
-          path="/products"
-          element={<Products search={search} />}
-        />
-        <Route path="/about" element={<About />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
-      </Routes>
+      <main>
+        <Routes>
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
-      
-        <Footer/>
-    
+          <Route
+            path="/products"
+            element={
+              <Products search={search} />
+            }
+          />
+
+          <Route
+            path="/about"
+            element={<About />}
+          />
+
+          <Route
+            path="/register"
+            element={<Register />}
+          />
+
+          <Route
+            path="/login"
+            element={<Login />}
+          />
+        </Routes>
+      </main>
+
+      <Footer />
     </>
   );
 }

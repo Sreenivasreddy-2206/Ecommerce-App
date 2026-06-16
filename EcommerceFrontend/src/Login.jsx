@@ -7,17 +7,19 @@ function Login() {
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
 
   const navigate = useNavigate();
 
   const senddetails = async (e) => {
     e.preventDefault();
 
+    setError("");
     setLoading(true);
 
     try {
       const response = await fetch(
-        "http://localhost:3000/auth/login",
+        "https://shopeasy-4bse.onrender.com/auth/login",
         {
           method: "POST",
           headers: {
@@ -43,9 +45,18 @@ function Login() {
         setTimeout(() => {
           navigate("/products");
         }, 2000);
+      } else {
+        setError(
+          data.msg || "Login Failed"
+        );
       }
+
     } catch (err) {
       console.log(err);
+
+      setError(
+        "Unable to connect to server"
+      );
     } finally {
       setLoading(false);
     }
@@ -57,7 +68,7 @@ function Login() {
         <h1>✅ Login Successful</h1>
 
         <p>
-          Welcome back {username}!
+          Welcome back <b>{username}</b>!
         </p>
 
         <p>
@@ -88,6 +99,12 @@ function Login() {
           setPassword(e.target.value)
         }
       />
+
+      {error && (
+        <p className="error-message">
+          ❌ {error}
+        </p>
+      )}
 
       <button
         type="submit"

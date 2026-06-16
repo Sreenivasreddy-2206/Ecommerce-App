@@ -1,28 +1,28 @@
 import { useState } from "react";
 import { z } from "zod";
 
-let userschema = z
+const userschema = z
   .string()
   .min(6, "Username must be at least 6 characters")
   .max(16, "Maximum 16 characters");
 
-let passwordschema = z
+const passwordschema = z
   .string()
   .min(8, "Password must be at least 8 characters")
   .max(16, "Maximum 16 characters");
 
-let emailschema = z
+const emailschema = z
   .string()
   .email("Invalid Email");
 
-let roleschema = z
+const roleschema = z
   .string()
   .min(1, "Please select a role");
 
 function validate(schema, value) {
   if (!value) return "";
 
-  let result = schema.safeParse(value);
+  const result = schema.safeParse(value);
 
   if (result.success) return "";
 
@@ -37,9 +37,12 @@ function Register() {
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
 
   const senddetails = async (event) => {
     event.preventDefault();
+
+    setError("");
 
     if (
       validate(userschema, username) ||
@@ -54,7 +57,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/auth/register",
+        "https://shopeasy-4bse.onrender.com/auth/register",
         {
           method: "POST",
           headers: {
@@ -71,18 +74,22 @@ function Register() {
 
       const data = await response.json();
 
-      console.log("Status:", response.status);
-      console.log("Response:", data);
-
       if (response.ok) {
         localStorage.setItem("token", data.token);
+
         setSuccess(true);
       } else {
-        console.log("Registration Failed");
+        setError(
+          data.msg || "Registration Failed"
+        );
       }
 
     } catch (err) {
-      console.log("Frontend Error:", err);
+      console.log(err);
+
+      setError(
+        "Unable to connect to server"
+      );
     } finally {
       setLoading(false);
     }
@@ -91,14 +98,22 @@ function Register() {
   if (success) {
     return (
       <div className="success-container">
-        <h1>✅ Registration Successful</h1>
+        <h1>
+          ✅ Registration Successful
+        </h1>
 
         <p>
           Welcome <b>{username}</b>!
         </p>
 
         <p>
-          Your account has been created successfully.
+          Your account has been created
+          successfully.
+        </p>
+
+        <p>
+          Please check your email for a
+          welcome message.
         </p>
       </div>
     );
@@ -116,7 +131,12 @@ function Register() {
           setusername(e.target.value)
         }
       />
-      <p>{validate(userschema, username)}</p>
+      <p>
+        {validate(
+          userschema,
+          username
+        )}
+      </p>
 
       <input
         type="password"
@@ -126,7 +146,12 @@ function Register() {
           setpassword(e.target.value)
         }
       />
-      <p>{validate(passwordschema, password)}</p>
+      <p>
+        {validate(
+          passwordschema,
+          password
+        )}
+      </p>
 
       <input
         type="email"
@@ -136,7 +161,12 @@ function Register() {
           setemail(e.target.value)
         }
       />
-      <p>{validate(emailschema, email)}</p>
+      <p>
+        {validate(
+          emailschema,
+          email
+        )}
+      </p>
 
       <select
         value={role}
@@ -157,7 +187,18 @@ function Register() {
         </option>
       </select>
 
-      <p>{validate(roleschema, role)}</p>
+      <p>
+        {validate(
+          roleschema,
+          role
+        )}
+      </p>
+
+      {error && (
+        <p className="error-message">
+          ❌ {error}
+        </p>
+      )}
 
       <button
         type="submit"
