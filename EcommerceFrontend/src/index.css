@@ -1,0 +1,12 @@
+#btn{
+    color : white;
+    background-color: blue;
+    height : 40px;
+    width : 300px;
+    text-align: center;
+}
+#btn:hover{
+    color : white;
+    background-color: black;
+    cursor: pointer;
+}
