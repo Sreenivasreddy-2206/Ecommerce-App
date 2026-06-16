@@ -6,7 +6,7 @@ const cors = require('cors');
 const connection = require('./config/db');
 
 // Routes
-const productRoutes = require('./Routes/Productroutes');
+const productRoutes = require('./Routes/ProductRoutes');
 const authRoutes = require('./Routes/AuthRoutes');
 
 const app = express();

@@ -1,11 +1,11 @@
-const Product = require('../models/productmodel');
+const products = require('../models/productmodel');
 
+// Get All Products
 exports.getProducts = async (req, res) => {
   try {
-    const allProducts = await Product.find();
+    const allProducts = await products.find();
 
     res.status(200).json(allProducts);
-
   } catch (err) {
     res.status(500).json({
       error: err.message
@@ -13,14 +13,14 @@ exports.getProducts = async (req, res) => {
   }
 };
 
+// Create Bulk Products
 exports.createBulkProduct = async (req, res) => {
   try {
-    await Product.create(req.body);
+    await products.create(req.body);
 
     res.status(201).json({
       msg: 'Products saved successfully'
     });
-
   } catch (err) {
     res.status(500).json({
       error: err.message
@@ -28,27 +28,18 @@ exports.createBulkProduct = async (req, res) => {
   }
 };
 
+// Update Product
 exports.updateProduct = async (req, res) => {
   try {
-
-    const updatedProduct =
-      await Product.findByIdAndUpdate(
-        req.params.id,
-        req.body,
-        { new: true }
-      );
-
-    if (!updatedProduct) {
-      return res.status(404).json({
-        msg: 'Product not found'
-      });
-    }
+    await products.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
 
     res.status(200).json({
-      msg: 'Product updated successfully',
-      product: updatedProduct
+      msg: 'Product updated successfully'
     });
-
   } catch (err) {
     res.status(500).json({
       error: err.message
@@ -56,24 +47,14 @@ exports.updateProduct = async (req, res) => {
   }
 };
 
+// Delete Product
 exports.deleteProduct = async (req, res) => {
   try {
-
-    const deletedProduct =
-      await Product.findByIdAndDelete(
-        req.params.id
-      );
-
-    if (!deletedProduct) {
-      return res.status(404).json({
-        msg: 'Product not found'
-      });
-    }
+    await products.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
       msg: 'Product deleted successfully'
     });
-
   } catch (err) {
     res.status(500).json({
       error: err.message

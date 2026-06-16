@@ -71,12 +71,18 @@ function Register() {
 
       const data = await response.json();
 
+      console.log("Status:", response.status);
+      console.log("Response:", data);
+
       if (response.ok) {
         localStorage.setItem("token", data.token);
         setSuccess(true);
+      } else {
+        console.log("Registration Failed");
       }
+
     } catch (err) {
-      console.log(err);
+      console.log("Frontend Error:", err);
     } finally {
       setLoading(false);
     }
@@ -86,9 +92,13 @@ function Register() {
     return (
       <div className="success-container">
         <h1>✅ Registration Successful</h1>
+
         <p>
-          Welcome {username}! Your account has been
-          created successfully.
+          Welcome <b>{username}</b>!
+        </p>
+
+        <p>
+          Your account has been created successfully.
         </p>
       </div>
     );
